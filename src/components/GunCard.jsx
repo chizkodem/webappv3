@@ -33,6 +33,7 @@ const GunCard = ({
     Object.entries(gun.builds || {}).find(
       ([buildName]) => buildName === gun.priority,
     ) || [];
+  console.log(showGuns);
 
   const place = gunType === "All Guns" ? gun.metaPlace : gun.gunTypePlace;
   const chizFavePlace = showGuns === "chizPage" ? gun.chizFave : null;
@@ -95,7 +96,7 @@ const GunCard = ({
               ? "w-[110%]!"
               : showGuns === "gunsPage"
                 ? "max-[500px]:top-8/20"
-                : ""
+                : "top-9/20 max-[600px]:top-8/20"
           }`}
         />
         <LazyImage
@@ -106,7 +107,7 @@ const GunCard = ({
               ? "w-[110%]!"
               : showGuns === "gunsPage"
                 ? "w-[130%]! max-[600px]:top-16 max-[500px]:top-18 max-[444px]:w-[145%]!"
-                : ""
+                : "top-9/20 max-[600px]:top-8/20"
           }`}
         />
       </div>
@@ -203,10 +204,10 @@ const GunCard = ({
           </h2>
           <p
             className={`text-gray-400 ${
-              showGuns === "showGuns" ? "max-[500px]:hidden" : ""
+              showGuns === "gunsPage" ? "max-[500px]:hidden" : ""
             }`}
           >
-            {firstBuildName} Build
+            {gun.priority} Build
           </p>
         </div>
 

@@ -279,7 +279,7 @@ const Sidebar = ({
                   alt=""
                   className="w-10"
                 />
-                <p className="text-xl font-semibold">0920-635-0110</p>
+                <p className="text-xl font-semibold">0923-635-0110</p>
               </div>
             </div>
           </div>
