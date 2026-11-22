@@ -33,7 +33,6 @@ const GunCard = ({
     Object.entries(gun.builds || {}).find(
       ([buildName]) => buildName === gun.priority,
     ) || [];
-  console.log(showGuns);
 
   const place = gunType === "All Guns" ? gun.metaPlace : gun.gunTypePlace;
   const chizFavePlace = showGuns === "chizPage" ? gun.chizFave : null;

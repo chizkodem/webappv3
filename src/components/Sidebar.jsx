@@ -59,7 +59,6 @@ const Sidebar = ({
         document.documentElement.clientWidth < 926
       ) {
         setShowSideBar(false);
-        setMinimized(true);
         setHover(false);
       }
     };
@@ -100,13 +99,25 @@ const Sidebar = ({
     }
   }, [hoverSideBar, selectedTab]);
 
-  const handleSidebarClick = () => {
-    if (selectedTab === "Home") {
+  console.log(showSideBar);
+
+  const handleSidebarClick = (clickedSideBar) => {
+    if (document.documentElement.clientWidth < 926) {
+      setShowSideBar(false);
+      setHover(false);
+    }
+    if (clickedSideBar === "Extras") {
+      navigate("/extras");
+      return;
+    }
+
+    if (selectedTab === "Home" || selectedTab === "chizpage") {
       navigate("/Builds");
       setSelectedTab("All Guns");
       setNavTab("All Guns");
+      return;
     }
-    if (selectedTab === "chizpage") {
+    if (selectedTab !== "Meta") {
       navigate("/Builds");
       setSelectedTab("All Guns");
       setNavTab("All Guns");
@@ -167,11 +178,11 @@ const Sidebar = ({
         style={{
           "--total-radio":
             selectedTab === "All Guns"
-              ? 7
+              ? 8
               : selectedTab === "Home"
                 ? 8
                 : selectedTab === "Meta" || "chizpage"
-                  ? 8
+                  ? 9
                   : 7,
         }}
       >
@@ -186,7 +197,7 @@ const Sidebar = ({
               onChange={(e) => setSelectedSideBar(e.target.value)}
               onClick={() => {
                 scrollToCategory("All Guns");
-                handleSidebarClick();
+                handleSidebarClick("All Guns");
               }}
             />
             <label
@@ -212,10 +223,10 @@ const Sidebar = ({
         {gunTypes
           .filter((category) =>
             selectedTab === "All Guns"
-              ? category !== "Extras" && category !== "All Guns"
+              ? category !== "All Guns"
               : selectedTab === "Home"
                 ? category !== "All Guns"
-                : category !== "Extras" && category !== "All Guns",
+                : category !== "All Guns",
           )
           .map((category) => (
             <Fragment key={category}>
@@ -232,7 +243,7 @@ const Sidebar = ({
                 className={`flex items-center gap-1 ${selectedSideBar === category ? "font-bold" : "font-semibold"} relative`}
                 onClick={() => {
                   scrollToCategory(category);
-                  handleSidebarClick();
+                  handleSidebarClick(category);
                 }}
               >
                 <div className="">
@@ -260,7 +271,7 @@ const Sidebar = ({
         </div>
       </div>
 
-      <div className=" flex-1 flex justify-center items-center max-[926px]:hidden">
+      <div className=" flex-1 flex justify-center items-center max-[926px]:hidden [@media(max-height:815px)]:hidden">
         <div className="text-center border p-2 rounded-2xl border-[#fcb02d] bg-[#101010d7]">
           <img
             src={`${minimized ? "https://ik.imagekit.io/chizwebappv3/gcash-seeklogo%20yello.png" : "https://ik.imagekit.io/chizwebappv3/chizkodemlogo.png?updatedAt=1794040487219"}`}
@@ -268,18 +279,20 @@ const Sidebar = ({
             className={` mx-auto ${minimized ? "w-13 p-1" : "w-13"}`}
           />
           <div className={` ${minimized ? "hidden" : ""}`}>
-            <h1 className="text-2xl font-bold text-[#fcb02d]">
+            <h1 className="text-2xl font-bold text-[#fcb02d] [@media(max-height:815px)]:text-xl">
               Support the Project
             </h1>
             <div className="rounded-2xl p-1.5 bg-[#302f2f86]">
-              <p>Every bit of support is appreciated!</p>
+              <p className=" [@media(max-height:815px)]:text-sm">
+                Every bit of support is appreciated!
+              </p>
               <div className="flex items-center justify-evenly bg-[#644001] py-2 rounded-2xl">
                 <img
                   src="https://ik.imagekit.io/chizwebappv3/gcash-seeklogo%20yello.png"
                   alt=""
                   className="w-10"
                 />
-                <p className="text-xl font-semibold">0923-635-0110</p>
+                <p className="text-xl font-semibold ">0923-635-0110</p>
               </div>
             </div>
           </div>

@@ -22,6 +22,7 @@ import Chiz from "./components/Chiz";
 import LoginPage from "./components/LoginPage";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "./services/firebase";
+import Extras from "./components/Extras";
 
 function App() {
   const [showAddGun, setShowAddGun] = useState(false);
@@ -315,6 +316,14 @@ function App() {
                 element={
                   <div className="w-full">
                     <LoginPage user={user} />
+                  </div>
+                }
+              />
+              <Route
+                path="/extras"
+                element={
+                  <div className="w-full">
+                    <Extras metaGunData={metaGunData} />
                   </div>
                 }
               />
