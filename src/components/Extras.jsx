@@ -11,6 +11,11 @@ import { useNavigate } from "react-router-dom";
 import LazyImage from "./LazyImage";
 import { useState } from "react";
 import "../css/extras.css";
+import basicSettingsImage from "../assets/codmbasicsettings.png";
+import hudImage from "../assets/hud.png";
+import rotationModeImage from "../assets/rotation-mode.png";
+import cameraFiringImage from "../assets/camera-firing-sensitivity.png";
+import gyroCameraFiringImage from "../assets/gyro-camera-firing-sensitivity.png";
 
 const Extras = ({ selectedTab, metaGunData }) => {
   const navigate = useNavigate();
@@ -118,7 +123,7 @@ const Extras = ({ selectedTab, metaGunData }) => {
         {/* basic settings */}
         <div className={`${selectedSettings === "basic" ? "" : "hidden"} px-2`}>
           <LazyImage
-            src={`/src/assets/codmbasicsettings.png`}
+            src={basicSettingsImage}
             className="w-full rounded-xl border border-[#fab02d]"
           />
         </div>
@@ -126,7 +131,7 @@ const Extras = ({ selectedTab, metaGunData }) => {
         {/* hud */}
         <div className={`${selectedSettings === "hud" ? "" : "hidden"} px-2`}>
           <LazyImage
-            src={`/src/assets/hud.png`}
+            src={hudImage}
             className=" rounded-xl border border-[#fab02d] w-full"
           />
           <div
@@ -160,7 +165,7 @@ const Extras = ({ selectedTab, metaGunData }) => {
             <h2 className="text-2xl font-semibold">Rotation Mode</h2>
           </div>
           <LazyImage
-            src={`/src/assets/rotation-mode.png`}
+            src={rotationModeImage}
             className=" rounded-xl border border-[#fab02d] w-full"
           />
           <div className="h-12 flex items-center">
@@ -172,7 +177,7 @@ const Extras = ({ selectedTab, metaGunData }) => {
             </h2>
           </div>
           <LazyImage
-            src={`/src/assets/camera-firing-sensitivity.png`}
+            src={cameraFiringImage}
             className=" rounded-xl border border-[#fab02d] w-full"
           />
           <div className="h-12 flex items-center">
@@ -184,7 +189,7 @@ const Extras = ({ selectedTab, metaGunData }) => {
             </h2>
           </div>
           <LazyImage
-            src={`/src/assets/gyro-camera-firing-sensitivity.png`}
+            src={gyroCameraFiringImage}
             className=" rounded-xl border border-[#fab02d] w-full"
           />
           <button
