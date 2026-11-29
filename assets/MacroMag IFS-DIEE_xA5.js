@@ -1,0 +1,1 @@
+var e=`/assets/MacroMag%20IFS-CbzCq6BS.png`;export{e as default};
