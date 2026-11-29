@@ -302,7 +302,7 @@ export const attachmentOptions = {
     "Thermite Bolt",
     "20 Round Mags",
     "7.62 GORENKO 40 Round Mags",
-    "",
+    "MacroMag IFS",
     "",
     "",
     "",
