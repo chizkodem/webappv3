@@ -200,7 +200,7 @@ const Extras = ({ selectedTab, metaGunData }) => {
           >
             <p className="text-black">
               Sensi Code:{" "}
-              <span className="font-semibold">7692978033348825116</span>
+              <span className="font-semibold">7720190851647517062</span>
             </p>
             {copied ? (
               <HugeiconsIcon icon={CheckCheckIcon} className="text-black" />
