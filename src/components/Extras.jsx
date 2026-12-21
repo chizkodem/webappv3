@@ -196,7 +196,7 @@ const Extras = ({ selectedTab, metaGunData }) => {
             className={`flex mx-auto cursor-pointer bg-[#fab02d] w-fit p-2 px-4 rounded-2xl mt-5 gap-1 ${
               copied ? "border-2 border-[#27c200]" : ""
             }`}
-            onClick={() => handleCopy("7692978033348825116")}
+            onClick={() => handleCopy("7720190851647517062")}
           >
             <p className="text-black">
               Sensi Code:{" "}
