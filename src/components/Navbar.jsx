@@ -67,6 +67,24 @@ const Navbar = ({
     };
   }, []);
 
+  useEffect(() => {
+    const routes = {
+      Home: "/",
+      Meta: "/Metas",
+      "All Guns": "/Builds",
+      About: "/about",
+      chizpage: "/chiz",
+    };
+    if (searchQueries !== "" && selectedTab !== "All Guns") {
+      setPreviousTab(selectedTab);
+      navigate("/Builds");
+    }
+
+    if (searchQueries === "" && previousTab !== "All Guns") {
+      navigate(routes[previousTab]);
+    }
+  }, [searchQueries]);
+
   const handleTabChange = (newTab) => {
     const routes = {
       Home: "/",
@@ -76,6 +94,7 @@ const Navbar = ({
       chizpage: "/chiz",
     };
 
+    setPreviousTab(selectedTab);
     setSelectedTab(newTab);
     setNavTab(newTab);
     navigate(routes[newTab]);

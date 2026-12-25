@@ -17,7 +17,7 @@ import rotationModeImage from "../assets/rotation-mode.png";
 import cameraFiringImage from "../assets/camera-firing-sensitivity.png";
 import gyroCameraFiringImage from "../assets/gyro-camera-firing-sensitivity.png";
 
-const Extras = ({ selectedTab, metaGunData }) => {
+const Extras = ({ selectedTab, metaGunData, someData }) => {
   const navigate = useNavigate();
   const guns = metaGunData;
   const [selectedSettings, setSelectedSettings] = useState("basic");
@@ -196,11 +196,11 @@ const Extras = ({ selectedTab, metaGunData }) => {
             className={`flex mx-auto cursor-pointer bg-[#fab02d] w-fit p-2 px-4 rounded-2xl mt-5 gap-1 ${
               copied ? "border-2 border-[#27c200]" : ""
             }`}
-            onClick={() => handleCopy("7720190851647517062")}
+            onClick={() => handleCopy(someData.sensitivityCode)}
           >
             <p className="text-black">
               Sensi Code:{" "}
-              <span className="font-semibold">7720190851647517062</span>
+              <span className="font-semibold">{someData.sensitivityCode}</span>
             </p>
             {copied ? (
               <HugeiconsIcon icon={CheckCheckIcon} className="text-black" />

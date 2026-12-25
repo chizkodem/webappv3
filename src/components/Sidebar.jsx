@@ -99,7 +99,7 @@ const Sidebar = ({
     }
   }, [hoverSideBar, selectedTab]);
 
-  console.log(showSideBar);
+  // console.log(showSideBar);
 
   const handleSidebarClick = (clickedSideBar) => {
     if (document.documentElement.clientWidth < 926) {

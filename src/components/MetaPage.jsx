@@ -22,6 +22,7 @@ const MetaPage = ({
   searchQueries,
   setSearchQueries,
   user,
+  someData,
 }) => {
   const guns = metaGunData;
   const metaContainerRef = useRef(null);
@@ -135,7 +136,7 @@ const MetaPage = ({
               <div className="flex p-2 px-4 rounded-4xl bg-[#fab02d] w-fit items-center gap-2">
                 <HugeiconsIcon icon={Calendar02Icon} className="text-black" />
                 <p className="text-black font-semibold">
-                  {guns.find((gun) => gun.id === "currentSeason")?.season ?? ""}
+                  {someData.currentSeason}
                 </p>
                 {user && (
                   <HugeiconsIcon
@@ -156,12 +157,14 @@ const MetaPage = ({
               .map((category) => (
                 <div
                   key={category}
-                  className="w-full pt-22 -mt-18"
+                  className={`w-full pt-22 -mt-18 ${
+                    category === "All Guns" ? "z-999" : ""
+                  }`}
                   ref={(element) => {
                     categoryRefs.current[category] = element;
                   }}
                 >
-                  <div className="flex items-center">
+                  <div className={`flex items-center`}>
                     <div className="flex mb-5">
                       <div className="h-8 aspect-square relative overflow-hidden">
                         <div className="w-2 h-20 rotate-20 bg-[#fcb02d] absolute top-1/2 left-1/2 -translate-1/2" />
@@ -177,7 +180,7 @@ const MetaPage = ({
                           <div>
                             <HugeiconsIcon
                               icon={Edit04Icon}
-                              className="text-white"
+                              className="text-white cursor-pointer"
                               onClick={handleEditTop10}
                             />
                           </div>
@@ -186,6 +189,7 @@ const MetaPage = ({
                         <HugeiconsIcon
                           icon={Eraser01Icon}
                           onClick={() => resetTop10(category)}
+                          className="cursor-pointer"
                         />
                       </div>
                     )}

@@ -31,6 +31,7 @@ function App() {
   const [showGunsmith, setShowGunsmith] = useState(false);
   const [gunData, setGunData] = useState(null);
   const [metaGunData, setMetaGunData] = useState([]);
+  const [someData, setSomeData] = useState({});
   const [selectedSideBar, setSelectedSideBar] = useState("");
   const categoryRefs = useRef({});
   const [showSideBar, setShowSideBar] = useState(false);
@@ -61,8 +62,9 @@ function App() {
 
   useEffect(() => {
     const gunsRef = ref(db, "guns");
+    const someDataRef = ref(db, "someData");
 
-    const unsubscribe = onValue(gunsRef, (snapshot) => {
+    const unsubscribeGuns = onValue(gunsRef, (snapshot) => {
       const data = snapshot.val();
 
       if (data) {
@@ -77,7 +79,18 @@ function App() {
       }
     });
 
-    return () => unsubscribe();
+    const unsubscribeSomeData = onValue(someDataRef, (snapshot) => {
+      const data = snapshot.val();
+
+      if (data) {
+        setSomeData(data);
+      }
+    });
+
+    return () => {
+      unsubscribeGuns();
+      unsubscribeSomeData();
+    };
   }, []);
 
   const containerRef = useRef(null);
@@ -255,6 +268,7 @@ function App() {
                       searchQueries={searchQueries}
                       setSearchQueries={setSearchQueries}
                       user={user}
+                      someData={someData}
                     />
                   </div>
                 }
@@ -323,7 +337,7 @@ function App() {
                 path="/extras"
                 element={
                   <div className="w-full">
-                    <Extras metaGunData={metaGunData} />
+                    <Extras metaGunData={metaGunData} someData={someData} />
                   </div>
                 }
               />
